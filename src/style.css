@@ -1,0 +1,28 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container{
+  height: 430px;
+  width: 429px;
+  display: grid;
+  grid-template-columns: repeat(8,1fr);
+  border: 2px solid black;
+}
+.cell{
+  height: 53px;
+  width: 53px;
+  font-size: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
