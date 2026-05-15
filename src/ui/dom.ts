@@ -1,0 +1,1 @@
+export const chessBoard=document.getElementById('board')
