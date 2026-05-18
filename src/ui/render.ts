@@ -14,7 +14,9 @@ export function render(){
             cell.textContent=`${r}${c}`
             cell.setAttribute('data-row',r.toString());
             cell.setAttribute('data-col',c.toString());
-            chessBoard.appendChild(cell);
+            if(chessBoard){
+                chessBoard.appendChild(cell);
+            }
             console.log(cell);
         }
     }
