@@ -19,3 +19,5 @@ export const visited={
 }
 
 export const board:number[][]=Array.from({length:8},()=>Array(8).fill(-1))
+
+export const knightPath:[number,number][]=[]

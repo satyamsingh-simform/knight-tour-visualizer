@@ -1,6 +1,5 @@
-import { renderKnight } from "../ui/renderKnight";
 import { isValid } from "../utils/validRowCol";
-import { board, knightPosition, moves } from "./gameState";
+import { board, knightPosition, moves,knightPath } from "./gameState";
 
 function getPathLength(row:number,col:number){
   let count=0;
@@ -39,12 +38,10 @@ export async function knightMove(row:number,col:number,moveCount:number){
     if(isValid(newRow,newCol)){
       // mark visited
       board[newRow][newCol]=moveCount;
+      knightPath.push([newRow,newCol]);
       // move knight
       knightPosition.Row=newRow;
       knightPosition.Col=newCol;
-
-      renderKnight();
-      await delay(180);
 
       // recursive DFS
       const solved=await knightMove(newRow,newCol,moveCount+1);
@@ -54,21 +51,15 @@ export async function knightMove(row:number,col:number,moveCount:number){
         return true;
       }
 
-      // BACKTRACK
+      // backtrack
       board[newRow][newCol]=-1;
+      knightPath.pop();
 
       knightPosition.Row=row;
       knightPosition.Col=col;
 
-      renderKnight();
-
-      await delay(180);
     }
   }
 
   return false;
-}
-
-function delay(ms:number){
-  return new Promise(resolve=>setTimeout(resolve,ms));
 }
