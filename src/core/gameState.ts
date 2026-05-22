@@ -17,3 +17,7 @@ export const knightPosition={
 export const visited={
     cellVisited:[],
 }
+
+export const board:number[][]=Array.from({length:8},()=>Array(8).fill(-1))
+
+export const knightPath:[number,number][]=[]

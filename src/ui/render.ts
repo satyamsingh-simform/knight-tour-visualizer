@@ -11,10 +11,12 @@ export function render(){
             else{
                 cell.style.backgroundColor='#eeeed2'
             }
-            cell.textContent=`${r}${c}`
+            cell.textContent=``
             cell.setAttribute('data-row',r.toString());
             cell.setAttribute('data-col',c.toString());
-            chessBoard.appendChild(cell);
+            if(chessBoard){
+                chessBoard.appendChild(cell);
+            }
             console.log(cell);
         }
     }
